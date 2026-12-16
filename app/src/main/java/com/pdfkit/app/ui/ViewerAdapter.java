@@ -1,28 +1,60 @@
 package com.pdfkit.app.ui;
 
-import android.graphics.Bitmap;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.pdfkit.app.R;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class ViewerAdapter extends RecyclerView.Adapter<ViewerAdapter.VH> {
+
+    public interface AnnotSink {
+        void onStrokeDone(int page, int type, int color, float width, List<float[]> pts);
+
+        void onTapAt(int page, float nx, float ny);
+    }
+
+    public interface TapSink {
+        void onTap();
+    }
 
     private final PageRenderer renderer;
     private final int pageCount;
     private final int pageWidthPx;
     private boolean night;
+    private Map<Integer, List<Annot>> annotations;
+    private AnnotSink annotSink;
+    private TapSink tapSink;
+    private boolean drawEnabled;
+    private int drawTool = Annot.PEN;
+    private int drawColor = 0xFFD1453B;
 
     public ViewerAdapter(PageRenderer renderer, int pageWidthPx) {
         this.renderer = renderer;
         this.pageCount = renderer.getPageCount();
         this.pageWidthPx = pageWidthPx;
+    }
+
+    public void setAnnotations(Map<Integer, List<Annot>> anns) {
+        this.annotations = anns;
+    }
+
+    public void setAnnotSink(AnnotSink sink) {
+        this.annotSink = sink;
+    }
+
+    public void setTapSink(TapSink sink) {
+        this.tapSink = sink;
+    }
+
+    public void setDrawState(boolean on, int tool, int color) {
+        this.drawEnabled = on;
+        this.drawTool = tool;
+        this.drawColor = color;
     }
 
     public void setNight(boolean night) {
@@ -34,19 +66,42 @@ public class ViewerAdapter extends RecyclerView.Adapter<ViewerAdapter.VH> {
     @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         PageView pv = new PageView(parent.getContext());
-        int pad = (int) (parent.getResources().getDisplayMetrics().density * 8);
+        int gap = (int) (parent.getResources().getDisplayMetrics().density * 4);
         RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(pad, pad, pad, pad);
+        lp.setMargins(gap, gap, gap, gap);
         pv.setLayoutParams(lp);
+        pv.setElevation(parent.getResources().getDisplayMetrics().density * 2);
         return new VH(pv);
     }
 
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         h.page.setTag(position);
+        h.page.setPageIndex(position);
+        h.page.setAspect(renderer.aspect(position));
         h.page.setNight(night);
-        Bitmap cached = renderer.peek(position);
+        h.page.setAnnotations(annotations != null ? annotations.get(position) : null);
+        h.page.setDrawMode(drawEnabled, drawTool, drawColor,
+                drawTool == Annot.HIGHLIGHT ? 0.045f : 0.004f);
+        if (tapSink != null) {
+            h.page.setTapListener(() -> tapSink.onTap());
+        }
+        if (annotSink != null) {
+            h.page.setDrawCallback(new PageView.DrawCallback() {
+                @Override
+                public void onStrokeDone(int page, int type, int color, float width,
+                                         List<float[]> pts) {
+                    annotSink.onStrokeDone(page, type, color, width, pts);
+                }
+
+                @Override
+                public void onTapAt(int page, float nx, float ny) {
+                    annotSink.onTapAt(page, nx, ny);
+                }
+            });
+        }
+        android.graphics.Bitmap cached = renderer.peek(position);
         if (cached != null && !cached.isRecycled()) {
             h.page.setBitmap(cached);
             return;

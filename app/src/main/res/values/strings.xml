@@ -161,4 +161,20 @@
     <string name="extract_pick">Select a PDF to extract its text</string>
     <string name="extracting">Extracting text…</string>
     <string name="extract_empty">No selectable text in this PDF (it may be a scan)</string>
+    <string name="grant_access">Grant</string>
+    <string name="close">Close</string>
+    <string name="empty_library">No PDFs found on this device</string>
+    <string name="edit_mode">Edit</string>
+    <string name="tool_pen">Draw</string>
+    <string name="tool_highlight">Highlight</string>
+    <string name="tool_text_note">Text</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_save_copy">Save copy</string>
+    <string name="saving_copy">Saving edited copy…</string>
+    <string name="saved_copy">Edited copy saved to your documents</string>
+    <string name="add_text_note">Add text</string>
+    <string name="text_size">Size</string>
+    <string name="small">Small</string>
+    <string name="large">Large</string>
+    <string name="tap_to_place">Tap on the page to place it</string>
 </resources>

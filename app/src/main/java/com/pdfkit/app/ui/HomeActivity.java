@@ -3,18 +3,17 @@ package com.pdfkit.app.ui;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -22,12 +21,9 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
 import com.pdfkit.app.PdfKitApp;
 import com.pdfkit.app.R;
 import com.pdfkit.app.data.PdfItem;
@@ -42,17 +38,15 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
 
     private PdfListAdapter adapter;
     private View selectionBar;
-    private TextView selectionCount;
     private View banner;
     private TextView bannerText;
     private TextView headerStats;
-    private MaterialButton proButton;
-    private View recentsSection;
-    private RecentAdapter recentAdapter;
+    private TextView proLabel;
+    private ImageView proIcon;
+    private View searchPill;
     private ActivityResultLauncher<String[]> pdfPicker;
     private ActivityResultLauncher<String> readPermission;
     private Runnable pendingPick;
-    private List<String[]> recents = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,17 +59,13 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
         list.setAdapter(adapter);
 
         headerStats = findViewById(R.id.header_stats);
-        proButton = findViewById(R.id.pro_button);
         banner = findViewById(R.id.access_banner);
         bannerText = findViewById(R.id.access_banner_text);
+        searchPill = findViewById(R.id.search);
+        proLabel = findViewById(R.id.pro_label);
+        proIcon = findViewById(R.id.pro_icon);
 
         refreshProButton();
-
-        recentAdapter = new RecentAdapter();
-        RecyclerView recents = findViewById(R.id.recents);
-        recents.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        recents.setAdapter(recentAdapter);
-        recentsSection = findViewById(R.id.recents_section);
 
         EditText search = findViewById(R.id.search);
         search.addTextChangedListener(new TextWatcher() {
@@ -90,9 +80,19 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
             }
         });
 
+        findViewById(R.id.search_btn).setOnClickListener(v -> {
+            boolean show = searchPill.getVisibility() != View.VISIBLE;
+            searchPill.setVisibility(show ? View.VISIBLE : View.GONE);
+            if (show) {
+                search.requestFocus();
+            } else {
+                search.setText("");
+            }
+        });
+
         findViewById(R.id.settings_btn).setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
-        proButton.setOnClickListener(v ->
+        findViewById(R.id.pro_button).setOnClickListener(v ->
                 startActivity(new Intent(this, ProActivity.class)));
 
         findViewById(R.id.access_banner_grant).setOnClickListener(v -> requestAccess());
@@ -101,16 +101,32 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
             banner.setVisibility(View.GONE);
         });
 
+        findViewById(R.id.chip_open).setOnClickListener(v ->
+                pickOne(uri -> openViewer(uri, PdfLibrary.queryName(this, uri))));
+        findViewById(R.id.chip_merge).setOnClickListener(v -> openPicker(() -> {
+            List<Uri> uris = PdfKitPickBus.take();
+            if (uris != null && !uris.isEmpty()) {
+                PdfKitPickBus.dispatch(uris);
+                startActivity(new Intent(this, MergeActivity.class));
+            }
+        }));
+        findViewById(R.id.chip_images).setOnClickListener(v ->
+                startActivity(new Intent(this, ImagesToPdfActivity.class)));
+        findViewById(R.id.chip_text).setOnClickListener(v ->
+                startActivity(new Intent(this, TextToPdfActivity.class)));
+        findViewById(R.id.chip_extract).setOnClickListener(v -> pickOne(uri -> {
+            Intent i = new Intent(this, ExtractTextActivity.class);
+            i.setData(uri);
+            startActivity(i);
+        }));
+
         selectionBar = findViewById(R.id.selection_bar);
-        selectionCount = findViewById(R.id.selection_count);
         findViewById(R.id.action_merge).setOnClickListener(v -> mergeSelection());
         findViewById(R.id.action_share).setOnClickListener(v -> shareSelection());
         findViewById(R.id.action_delete).setOnClickListener(v -> deleteSelection());
         findViewById(R.id.action_close).setOnClickListener(v -> adapter.clearSelection());
 
         findViewById(R.id.fab).setOnClickListener(v -> showCreateSheet());
-
-        bindTools();
 
         pdfPicker = registerForActivityResult(new ActivityResultContracts.OpenMultipleDocuments(), uris -> {
             if (pendingPick != null && uris != null && !uris.isEmpty()) {
@@ -131,8 +147,8 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
 
     private void refreshProButton() {
         boolean pro = Prefs.isPro(this);
-        proButton.setText(pro ? R.string.pro : R.string.go_pro);
-        proButton.setIconResource(pro ? R.drawable.ic_check : R.drawable.ic_star);
+        proLabel.setText(pro ? R.string.pro : R.string.go_pro);
+        proIcon.setImageResource(pro ? R.drawable.ic_check : R.drawable.ic_star);
     }
 
     @Override
@@ -145,7 +161,6 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
     private void refresh() {
         PdfKitApp.io().execute(() -> {
             final List<PdfItem> items = PdfLibrary.queryPdfs(this);
-            final List<String[]> rec = Prefs.getRecents(this);
             long total = 0;
             for (PdfItem it : items) total += it.size;
             final long totalBytes = total;
@@ -156,9 +171,6 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
                 headerStats.setText(items.isEmpty()
                         ? getString(R.string.docs_count, 0)
                         : getString(R.string.docs_count_size, items.size(), Ui.formatSize(totalBytes)));
-                recents = rec;
-                recentsSection.setVisibility(rec.isEmpty() ? View.GONE : View.VISIBLE);
-                recentAdapter.notifyDataSetChanged();
                 updateAccessBanner(items);
             });
         });
@@ -201,48 +213,6 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
         }
     }
 
-    private void bindTools() {
-        findViewById(R.id.tool_merge).setOnClickListener(v -> openPicker(() -> {
-            List<Uri> uris = PdfKitPickBus.take();
-            if (uris != null && !uris.isEmpty()) {
-                PdfKitPickBus.dispatch(uris);
-                startActivity(new Intent(this, MergeActivity.class));
-            }
-        }));
-        findViewById(R.id.tool_split).setOnClickListener(v -> pickOne(uri -> {
-            Intent i = new Intent(this, SplitActivity.class);
-            i.setData(uri);
-            startActivity(i);
-        }));
-        findViewById(R.id.tool_pages).setOnClickListener(v -> pickOne(uri -> {
-            Intent i = new Intent(this, PageEditorActivity.class);
-            i.setData(uri);
-            startActivity(i);
-        }));
-        findViewById(R.id.tool_compress).setOnClickListener(v -> pickOne(uri -> {
-            Intent i = new Intent(this, CompressActivity.class);
-            i.setData(uri);
-            startActivity(i);
-        }));
-        findViewById(R.id.tool_watermark).setOnClickListener(v -> pickOne(uri -> {
-            Intent i = new Intent(this, WatermarkActivity.class);
-            i.setData(uri);
-            startActivity(i);
-        }));
-        findViewById(R.id.tool_text).setOnClickListener(v -> pickOne(uri -> {
-            Intent i = new Intent(this, ExtractTextActivity.class);
-            i.setData(uri);
-            startActivity(i);
-        }));
-        findViewById(R.id.tool_export).setOnClickListener(v -> pickOne(uri -> {
-            Intent i = new Intent(this, ExportImagesActivity.class);
-            i.setData(uri);
-            startActivity(i);
-        }));
-        findViewById(R.id.tool_open).setOnClickListener(v -> pickOne(uri ->
-                openViewer(uri, PdfLibrary.queryName(this, uri))));
-    }
-
     private void pickOne(java.util.function.Consumer<Uri> consumer) {
         pendingPick = () -> {
             List<Uri> uris = PdfKitPickBus.take();
@@ -256,6 +226,14 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
     private void openPicker(Runnable onNext) {
         pendingPick = onNext;
         pdfPicker.launch(new String[]{"application/pdf"});
+    }
+
+    private void openToolWithPick(Class<?> cls) {
+        pickOne(uri -> {
+            Intent i = new Intent(this, cls);
+            i.setData(uri);
+            startActivity(i);
+        });
     }
 
     private void showCreateSheet() {
@@ -273,6 +251,40 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
         v.findViewById(R.id.create_blank).setOnClickListener(x -> {
             sheet.dismiss();
             createBlankPdf();
+        });
+        v.findViewById(R.id.create_merge).setOnClickListener(x -> {
+            sheet.dismiss();
+            openPicker(() -> {
+                List<Uri> uris = PdfKitPickBus.take();
+                if (uris != null && !uris.isEmpty()) {
+                    PdfKitPickBus.dispatch(uris);
+                    startActivity(new Intent(this, MergeActivity.class));
+                }
+            });
+        });
+        v.findViewById(R.id.tool_split).setOnClickListener(x -> {
+            sheet.dismiss();
+            openToolWithPick(SplitActivity.class);
+        });
+        v.findViewById(R.id.tool_pages).setOnClickListener(x -> {
+            sheet.dismiss();
+            openToolWithPick(PageEditorActivity.class);
+        });
+        v.findViewById(R.id.tool_compress).setOnClickListener(x -> {
+            sheet.dismiss();
+            openToolWithPick(CompressActivity.class);
+        });
+        v.findViewById(R.id.tool_watermark).setOnClickListener(x -> {
+            sheet.dismiss();
+            openToolWithPick(WatermarkActivity.class);
+        });
+        v.findViewById(R.id.tool_export).setOnClickListener(x -> {
+            sheet.dismiss();
+            openToolWithPick(ExportImagesActivity.class);
+        });
+        v.findViewById(R.id.tool_extract).setOnClickListener(x -> {
+            sheet.dismiss();
+            openToolWithPick(ExtractTextActivity.class);
         });
         sheet.show();
     }
@@ -327,7 +339,8 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
         boolean on = count > 0;
         selectionBar.setVisibility(on ? View.VISIBLE : View.GONE);
         findViewById(R.id.fab).setVisibility(on ? View.GONE : View.VISIBLE);
-        selectionCount.setText(getString(R.string.selected_count, count));
+        ((TextView) findViewById(R.id.selection_count))
+                .setText(getString(R.string.selected_count, count));
         findViewById(R.id.action_merge).setEnabled(count >= 2);
         findViewById(R.id.action_merge).setAlpha(count >= 2 ? 1f : 0.4f);
     }
@@ -366,55 +379,5 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
                 runOnUiThread(this::refresh);
             });
         });
-    }
-
-    private class RecentAdapter extends RecyclerView.Adapter<RecentVH> {
-
-        @NonNull
-        @Override
-        public RecentVH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View v = LayoutInflater.from(parent.getContext())
-                    .inflate(R.layout.item_recent, parent, false);
-            return new RecentVH(v);
-        }
-
-        @Override
-        public void onBindViewHolder(@NonNull RecentVH h, int position) {
-            if (position >= recents.size()) return;
-            final String[] entry = recents.get(position);
-            String name = entry.length > 1 ? entry[1] : "document.pdf";
-            h.name.setText(name);
-            h.thumb.setImageDrawable(null);
-            h.thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            h.thumb.setImageResource(R.drawable.ic_file_pdf);
-            h.thumb.setColorFilter(0x33000000);
-            final Uri uri = Uri.parse(entry[0]);
-            PdfKitApp.io().execute(() -> {
-                Bitmap bmp = PdfLibrary.getThumbnail(HomeActivity.this, uri);
-                if (bmp != null) {
-                    h.thumb.post(() -> {
-                        h.thumb.setImageBitmap(bmp);
-                        h.thumb.setColorFilter(null);
-                    });
-                }
-            });
-            h.itemView.setOnClickListener(v -> openViewer(uri, name));
-        }
-
-        @Override
-        public int getItemCount() {
-            return recents.size();
-        }
-    }
-
-    private static class RecentVH extends RecyclerView.ViewHolder {
-        final ImageView thumb;
-        final TextView name;
-
-        RecentVH(@NonNull View v) {
-            super(v);
-            thumb = v.findViewById(R.id.thumb);
-            name = v.findViewById(R.id.name);
-        }
     }
 }

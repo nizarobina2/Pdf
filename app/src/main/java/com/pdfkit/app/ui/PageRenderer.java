@@ -48,6 +48,26 @@ public class PageRenderer {
         return renderer.getPageCount();
     }
 
+    public float aspect(int page) {
+        synchronized (renderer) {
+            if (closed || page < 0 || page >= renderer.getPageCount()) return 1.414f;
+            PdfRenderer.Page p = null;
+            try {
+                p = renderer.openPage(page);
+                return p.getHeight() / (float) p.getWidth();
+            } catch (Exception e) {
+                return 1.414f;
+            } finally {
+                if (p != null) {
+                    try {
+                        p.close();
+                    } catch (Exception ignored) {
+                    }
+                }
+            }
+        }
+    }
+
     public void close() {
         closed = true;
         synchronized (lock) {

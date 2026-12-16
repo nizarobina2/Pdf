@@ -11,11 +11,26 @@
         android:layout_height="match_parent"
         android:background="?attr/colorSurface" />
 
+    <TextView
+        android:id="@+id/page_pill"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="86dp"
+        android:alpha="0"
+        android:background="@drawable/bg_page_pill"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:textColor="@color/white"
+        android:textSize="12sp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_gravity="bottom">
+        android:layout_gravity="bottom"
+        android:orientation="vertical">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/thumbs"
@@ -28,35 +43,77 @@
             android:scrollbars="none"
             android:visibility="gone" />
 
-        <LinearLayout
-            android:id="@+id/bottom_bar"
+        <HorizontalScrollView
+            android:id="@+id/edit_bar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/chrome_dark"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="18dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="14dp">
+            android:layout_height="54dp"
+            android:background="@drawable/bg_edit_bar"
+            android:clipToPadding="false"
+            android:paddingHorizontal="6dp"
+            android:scrollbars="none"
+            android:visibility="gone">
 
-            <com.google.android.material.slider.Slider
-                android:id="@+id/page_slider"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:stepSize="1"
-                android:valueFrom="1" />
-
-            <TextView
-                android:id="@+id/page_indicator"
+            <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:minWidth="64dp"
-                android:gravity="end"
-                android:textAppearance="?attr/textAppearanceLabelMedium"
-                android:textColor="@color/white" />
-        </LinearLayout>
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/edit_pen"
+                    style="@style/EditTool.PdfKit"
+                    android:contentDescription="@string/tool_pen"
+                    android:src="@drawable/ic_edit"
+                    app:tint="@color/white" />
+
+                <ImageButton
+                    android:id="@+id/edit_highlight"
+                    style="@style/EditTool.PdfKit"
+                    android:contentDescription="@string/tool_highlight"
+                    android:src="@drawable/ic_highlight"
+                    app:tint="@color/white" />
+
+                <ImageButton
+                    android:id="@+id/edit_text"
+                    style="@style/EditTool.PdfKit"
+                    android:contentDescription="@string/tool_text_note"
+                    android:src="@drawable/ic_text_fields"
+                    app:tint="@color/white" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="26dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:background="#33FFFFFF" />
+
+                <View
+                    android:id="@+id/color_dot"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@drawable/bg_pro_pill" />
+
+                <ImageButton
+                    android:id="@+id/edit_undo"
+                    style="@style/EditTool.PdfKit"
+                    android:contentDescription="@string/tool_undo"
+                    android:src="@drawable/ic_undo"
+                    app:tint="@color/white" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="26dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:background="#33FFFFFF" />
+
+                <ImageButton
+                    android:id="@+id/edit_save"
+                    style="@style/EditTool.PdfKit"
+                    android:contentDescription="@string/tool_save_copy"
+                    android:src="@drawable/ic_save"
+                    app:tint="@color/white" />
+            </LinearLayout>
+        </HorizontalScrollView>
     </LinearLayout>
 
     <LinearLayout
@@ -73,7 +130,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/open"
+            android:contentDescription="@string/close"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/white" />
 
@@ -113,6 +170,15 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/search_doc"
             android:src="@drawable/ic_search"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/btn_edit"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/edit_mode"
+            android:src="@drawable/ic_edit"
             app:tint="@color/white" />
 
         <ImageButton

@@ -6,14 +6,19 @@ no tracking, no account. Everything runs on-device using the platform PDF stack 
 
 ## Features
 
-- **Library** — browses every PDF on the device via MediaStore, with thumbnails, search,
-  multi-select (share, delete, batch merge), a Recent row, quick tool tiles and a subtle
-  all-files-access banner for full coverage.
-- **Viewer** — vertical continuous reader built on `PdfRenderer`, with pinch/double-tap
-  zoom, fling panning, an LRU page cache + prefetching, a page scrubber slider, thumbnail
-  rail, document outline (bookmarks), full-text search with page jumps, password-protected
-  PDF support (unlock once, then read normally), visual rotation, night (inverted) mode,
-  print and share. Reopens at your last page.
+- **Library first** — the home screen is your documents: a full-height grid with
+  thumbnails, search, multi-select (share, delete, batch merge) and compact tool chips
+  (Open, Merge, Images, Text, Extract). All other tools live under the "+" button.
+- **Viewer** — a real continuous reader: pages stack vertically at full screen width,
+  sized by their true aspect ratio with a gap between them, built on `PdfRenderer` with
+  an LRU cache + prefetching. Pinch/double-tap zoom per page, tap to hide the chrome,
+  floating page counter (no slider), thumbnail rail, document outline, full-text search
+  with page jumps, password-protected PDF support, night mode, print and share.
+  Reopens at your last page.
+- **Edit inside the viewer** — tap the pencil and an icon toolbar appears: freehand
+  pen, highlighter, tap-to-place text notes, color picker, undo, and "save copy" which
+  flattens the annotations into a new PDF. Page-level operations (reorder, rotate,
+  delete) and Split / Compress / Watermark / Export / Extract are in the viewer menu.
 - **Create** — images to PDF (reorderable, EXIF-aware, A4/Letter/fit-to-image, quality
   control), text to PDF (paginated, adjustable font size), blank PDF.
 - **Edit** — merge (ordered, drag to rearrange), split (every page / custom ranges / fixed
