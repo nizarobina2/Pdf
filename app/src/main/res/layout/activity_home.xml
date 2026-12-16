@@ -13,63 +13,90 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/toolbar_height"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="20dp">
+            android:paddingHorizontal="20dp"
+            android:paddingTop="18dp">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="@string/app_name"
-                android:textAppearance="@style/Text.PdfKit.Title"
-                android:textColor="?attr/colorOnSurface" />
+                android:orientation="vertical">
 
-            <ImageButton
-                android:id="@+id/search_btn"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/search_pdfs"
-                android:src="@drawable/ic_search"
-                app:tint="?attr/colorOnSurface" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textAppearance="@style/Text.PdfKit.Header" />
+
+                <TextView
+                    android:id="@+id/header_stats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pro_button"
+                style="@style/Widget.PdfKit.ProPill"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="@string/go_pro"
+                app:icon="@drawable/ic_star"
+                app:iconGravity="textStart"
+                app:iconSize="14dp" />
 
             <ImageButton
                 android:id="@+id/settings_btn"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="4dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/settings"
                 android:src="@drawable/ic_settings"
-                app:tint="?attr/colorOnSurface" />
+                app:tint="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/search_bar"
+            style="@style/Widget.PdfKit.SearchPill"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginHorizontal="20dp"
-            android:layout_marginBottom="4dp"
-            android:visibility="gone"
-            app:cardBackgroundColor="?attr/colorSurface"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp"
-            app:strokeColor="?attr/colorOutline"
-            app:strokeWidth="1dp">
+            android:layout_marginTop="16dp">
 
-            <EditText
-                android:id="@+id/search"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@null"
-                android:hint="@string/search_pdfs"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:maxLines="1"
-                android:paddingHorizontal="14dp"
-                android:textColor="?attr/colorOnSurface"
-                android:textColorHint="?attr/colorOnSurfaceVariant" />
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@string/search_pdfs"
+                    android:src="@drawable/ic_search"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <EditText
+                    android:id="@+id/search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:background="@null"
+                    android:hint="@string/search_pdfs"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
@@ -77,37 +104,37 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="12dp"
             android:visibility="gone"
-            app:cardBackgroundColor="?attr/colorSurface"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp"
-            app:strokeColor="?attr/colorOutline"
-            app:strokeWidth="1dp">
+            app:cardBackgroundColor="?attr/colorPrimaryContainer"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="14dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/grant_access_title"
-                    android:textAppearance="@style/Text.PdfKit.Section" />
+                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                    android:textColor="?attr/colorOnPrimaryContainer" />
 
                 <TextView
                     android:id="@+id/access_banner_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="?attr/colorOnSurfaceVariant" />
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorOnPrimaryContainer" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
                     android:gravity="end"
                     android:orientation="horizontal">
 
@@ -116,14 +143,17 @@
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/not_now" />
+                        android:text="@string/not_now"
+                        android:textColor="?attr/colorOnPrimaryContainer" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/access_banner_grant"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/grant" />
+                        android:backgroundTint="?attr/colorPrimary"
+                        android:text="@string/grant"
+                        android:textColor="?attr/colorOnPrimary" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -132,115 +162,201 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="20dp"
             android:text="@string/tools"
             android:textAppearance="@style/Text.PdfKit.Section" />
 
-        <HorizontalScrollView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="20dp"
-            android:paddingTop="10dp"
-            android:scrollbars="none">
+            android:layout_marginHorizontal="14dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
 
-            <LinearLayout
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tool_merge"
+                style="@style/Widget.PdfKit.ToolCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/ToolCell">
+                    <FrameLayout style="@style/ToolTileIconBox">
+                        <ImageView style="@style/ToolTileIcon" android:contentDescription="@string/merge_pdfs" android:src="@drawable/ic_merge" />
+                    </FrameLayout>
+                    <TextView style="@style/ToolLabel" android:text="@string/merge" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tool_split"
+                style="@style/Widget.PdfKit.ToolCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/ToolCell">
+                    <FrameLayout style="@style/ToolTileIconBox">
+                        <ImageView style="@style/ToolTileIcon" android:contentDescription="@string/split_pdf" android:src="@drawable/ic_split" />
+                    </FrameLayout>
+                    <TextView style="@style/ToolLabel" android:text="@string/split" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tool_pages"
+                style="@style/Widget.PdfKit.ToolCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/ToolCell">
+                    <FrameLayout style="@style/ToolTileIconBox">
+                        <ImageView style="@style/ToolTileIcon" android:contentDescription="@string/edit_pages" android:src="@drawable/ic_edit" />
+                    </FrameLayout>
+                    <TextView style="@style/ToolLabel" android:text="@string/pages_short" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tool_compress"
+                style="@style/Widget.PdfKit.ToolCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/ToolCell">
+                    <FrameLayout style="@style/ToolTileIconBox">
+                        <ImageView style="@style/ToolTileIcon" android:contentDescription="@string/compress_pdf" android:src="@drawable/ic_compress" />
+                    </FrameLayout>
+                    <TextView style="@style/ToolLabel" android:text="@string/compress" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="14dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tool_watermark"
+                style="@style/Widget.PdfKit.ToolCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/ToolCell">
+                    <FrameLayout style="@style/ToolTileIconBox">
+                        <ImageView style="@style/ToolTileIcon" android:contentDescription="@string/watermark_pdf" android:src="@drawable/ic_watermark" />
+                    </FrameLayout>
+                    <TextView style="@style/ToolLabel" android:text="@string/watermark" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tool_text"
+                style="@style/Widget.PdfKit.ToolCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/ToolCell">
+                    <FrameLayout style="@style/ToolTileIconBox">
+                        <ImageView style="@style/ToolTileIcon" android:contentDescription="@string/extract_text" android:src="@drawable/ic_text_fields" />
+                    </FrameLayout>
+                    <TextView style="@style/ToolLabel" android:text="@string/extract_text" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tool_export"
+                style="@style/Widget.PdfKit.ToolCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/ToolCell">
+                    <FrameLayout style="@style/ToolTileIconBox">
+                        <ImageView style="@style/ToolTileIcon" android:contentDescription="@string/export_images" android:src="@drawable/ic_image" />
+                    </FrameLayout>
+                    <TextView style="@style/ToolLabel" android:text="@string/images" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tool_open"
+                style="@style/Widget.PdfKit.ToolCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/ToolCell">
+                    <FrameLayout style="@style/ToolTileIconBox">
+                        <ImageView style="@style/ToolTileIcon" android:contentDescription="@string/open" android:src="@drawable/ic_open_new" />
+                    </FrameLayout>
+                    <TextView style="@style/ToolLabel" android:text="@string/open" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/recents_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_marginHorizontal="20dp"
+                android:text="@string/recent"
+                android:textAppearance="@style/Text.PdfKit.Section" />
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/tool_merge"
-                    style="@style/Widget.PdfKit.ToolCard"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recents"
+                android:layout_width="match_parent"
+                android:layout_height="132dp"
+                android:layout_marginTop="10dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="20dp"
+                android:scrollbars="none" />
+        </LinearLayout>
 
-                    <LinearLayout style="@style/ToolCell">
-                        <ImageView
-                            android:src="@drawable/ic_merge"
-                            style="@style/ToolIcon"
-                            android:contentDescription="@string/merge_pdfs" />
-                        <TextView style="@style/ToolLabel" android:text="@string/merge_pdfs" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/tool_split"
-                    style="@style/Widget.PdfKit.ToolCard"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout style="@style/ToolCell">
-                        <ImageView android:src="@drawable/ic_split" style="@style/ToolIcon" android:contentDescription="@string/split_pdf" />
-                        <TextView style="@style/ToolLabel" android:text="@string/split_pdf" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/tool_pages"
-                    style="@style/Widget.PdfKit.ToolCard"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout style="@style/ToolCell">
-                        <ImageView android:src="@drawable/ic_edit" style="@style/ToolIcon" android:contentDescription="@string/edit_pages" />
-                        <TextView style="@style/ToolLabel" android:text="@string/edit_pages" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/tool_compress"
-                    style="@style/Widget.PdfKit.ToolCard"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout style="@style/ToolCell">
-                        <ImageView android:src="@drawable/ic_compress" style="@style/ToolIcon" android:contentDescription="@string/compress_pdf" />
-                        <TextView style="@style/ToolLabel" android:text="@string/compress_pdf" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/tool_watermark"
-                    style="@style/Widget.PdfKit.ToolCard"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout style="@style/ToolCell">
-                        <ImageView android:src="@drawable/ic_watermark" style="@style/ToolIcon" android:contentDescription="@string/watermark_pdf" />
-                        <TextView style="@style/ToolLabel" android:text="@string/watermark_pdf" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/tool_export"
-                    style="@style/Widget.PdfKit.ToolCard"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout style="@style/ToolCell">
-                        <ImageView android:src="@drawable/ic_image" style="@style/ToolIcon" android:contentDescription="@string/export_images" />
-                        <TextView style="@style/ToolLabel" android:text="@string/export_images" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-        </HorizontalScrollView>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/library"
+            android:textAppearance="@style/Text.PdfKit.Section" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -252,7 +368,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:padding="12dp" />
+                android:paddingHorizontal="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="96dp" />
 
             <LinearLayout
                 android:id="@+id/empty_state"
@@ -263,24 +381,30 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <ImageView
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:alpha="0.35"
-                    android:contentDescription="@string/no_pdfs"
-                    android:src="@drawable/ic_file_pdf"
-                    app:tint="?attr/colorOnSurfaceVariant" />
+                <FrameLayout
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_icon_tile">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/no_pdfs"
+                        android:src="@drawable/ic_file_pdf"
+                        app:tint="?attr/colorPrimary" />
+                </FrameLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:text="@string/no_pdfs"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textColor="?attr/colorOnSurface" />
 
                 <TextView
-                    android:layout_width="220dp"
+                    android:layout_width="240dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="center"
@@ -299,8 +423,8 @@
         android:layout_margin="16dp"
         android:visibility="gone"
         app:cardBackgroundColor="?attr/colorSurface"
-        app:cardCornerRadius="18dp"
-        app:cardElevation="4dp">
+        app:cardCornerRadius="20dp"
+        app:cardElevation="6dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -334,7 +458,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/merge"
                 android:src="@drawable/ic_merge"
-                app:tint="?attr/colorOnSurface" />
+                app:tint="?attr/colorPrimary" />
 
             <ImageButton
                 android:id="@+id/action_share"
@@ -344,7 +468,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/share"
                 android:src="@drawable/ic_share"
-                app:tint="?attr/colorOnSurface" />
+                app:tint="?attr/colorPrimary" />
 
             <ImageButton
                 android:id="@+id/action_delete"
@@ -354,7 +478,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/delete"
                 android:src="@drawable/ic_delete"
-                app:tint="?attr/colorError" />
+                app:tint="?attr/colorPrimary" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -366,5 +490,6 @@
         android:layout_margin="20dp"
         android:contentDescription="@string/create_pdf"
         android:src="@drawable/ic_add"
+        app:backgroundTint="?attr/colorPrimary"
         app:tint="?attr/colorOnPrimary" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

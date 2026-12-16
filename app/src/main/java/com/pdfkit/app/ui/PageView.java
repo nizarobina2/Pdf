@@ -16,7 +16,12 @@ import com.pdfkit.app.R;
 
 public class PageView extends FrameLayout {
 
+    public interface TapListener {
+        void onSingleTap();
+    }
+
     final ImageView image;
+    private TapListener tapListener;
     private final Matrix matrix = new Matrix();
     private final float[] values = new float[9];
 
@@ -65,6 +70,15 @@ public class PageView extends FrameLayout {
 
         gestureDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
             @Override
+            public boolean onSingleTapConfirmed(MotionEvent e) {
+                if (scale <= baseScale * 1.01f && tapListener != null) {
+                    tapListener.onSingleTap();
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
             public boolean onDoubleTap(MotionEvent e) {
                 if (bitmapW <= 0) return true;
                 if (scale > baseScale * 1.05f) {
@@ -112,6 +126,10 @@ public class PageView extends FrameLayout {
             image.setImageMatrix(matrix);
             postInvalidateOnAnimation();
         }
+    }
+
+    void setTapListener(TapListener l) {
+        tapListener = l;
     }
 
     void setBitmap(Bitmap bmp) {

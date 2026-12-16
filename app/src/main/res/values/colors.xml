@@ -1,26 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary_light">#0B57D0</color>
-    <color name="primary_dark">#A8C7FA</color>
+    <color name="primary_light">#D1453B</color>
+    <color name="primary_dark_mode">#FFB3A4</color>
     <color name="on_primary_light">#FFFFFF</color>
-    <color name="on_primary_dark">#062E6F</color>
+    <color name="on_primary_dark">#5B130D</color>
+    <color name="primary_container_light">#FADCD8</color>
+    <color name="on_primary_container_light">#571512</color>
+    <color name="primary_container_dark">#6E2B23</color>
+    <color name="on_primary_container_dark">#FFDAD2</color>
+
     <color name="surface_light">#FFFFFF</color>
-    <color name="surface_dim_light">#F2F4F7</color>
-    <color name="surface_dark">#14161A</color>
-    <color name="surface_dim_dark">#1C1F24</color>
-    <color name="background_light">#F7F8FA</color>
-    <color name="background_dark">#0E1013</color>
-    <color name="on_surface_light">#1A1D21</color>
-    <color name="on_surface_dark">#E4E6EA</color>
-    <color name="on_surface_variant_light">#5C6068</color>
-    <color name="on_surface_variant_dark">#A8ACB4</color>
-    <color name="outline_light">#DADDE1</color>
-    <color name="outline_dark">#3B3F45</color>
-    <color name="error_light">#BA1A1A</color>
+    <color name="surface_dark">#17171B</color>
+    <color name="surface_dim_light">#EDEBE8</color>
+    <color name="surface_dim_dark">#1F1F24</color>
+    <color name="background_light">#F6F5F3</color>
+    <color name="background_dark">#101013</color>
+    <color name="ink_light">#191A1E</color>
+    <color name="ink_dark">#ECEAE7</color>
+    <color name="variant_light">#6B6D76</color>
+    <color name="on_surface_light">#5C5E66</color>
+    <color name="on_surface_dark">#B9B7BB</color>
+    <color name="variant_dark">#A3A1A5</color>
+    <color name="outline_light">#E4E2DE</color>
+    <color name="outline_dark">#2E2E34</color>
+    <color name="error_light">#B3261E</color>
     <color name="error_dark">#FFB4AB</color>
-    <color name="viewer_bg_light">#3C4043</color>
-    <color name="viewer_bg_dark">#14161A</color>
+    <color name="viewer_bg_light">#2A2B2F</color>
+    <color name="viewer_bg_dark">#101013</color>
+    <color name="chrome_dark">#F01B1B1F</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="thumb_bg">#F2F4F7</color>
+    <color name="thumb_bg">#F2F1EF</color>
+    <color name="thumb_bg_dark">#202024</color>
 </resources>

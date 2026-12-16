@@ -7,17 +7,19 @@ no tracking, no account. Everything runs on-device using the platform PDF stack 
 ## Features
 
 - **Library** — browses every PDF on the device via MediaStore, with thumbnails, search,
-  multi-select (share, delete, batch merge) and a subtle all-files-access banner for full
-  coverage.
+  multi-select (share, delete, batch merge), a Recent row, quick tool tiles and a subtle
+  all-files-access banner for full coverage.
 - **Viewer** — vertical continuous reader built on `PdfRenderer`, with pinch/double-tap
-  zoom, fling panning, an LRU page cache + prefetching, visual rotation, night (inverted)
-  mode, jump-to-page, print and share. Reopens at your last page.
+  zoom, fling panning, an LRU page cache + prefetching, a page scrubber slider, thumbnail
+  rail, document outline (bookmarks), full-text search with page jumps, password-protected
+  PDF support (unlock once, then read normally), visual rotation, night (inverted) mode,
+  print and share. Reopens at your last page.
 - **Create** — images to PDF (reorderable, EXIF-aware, A4/Letter/fit-to-image, quality
   control), text to PDF (paginated, adjustable font size), blank PDF.
 - **Edit** — merge (ordered, drag to rearrange), split (every page / custom ranges / fixed
   batches), visual page editor (drag to reorder, tap to remove/restore, rotate pages),
   compress (three levels), text watermark (opacity/size/angle/tiled with live preview),
-  export pages as JPEG images.
+  export pages as JPEG images, extract full document text to `.txt` (pdfbox-based).
 - **Pro (mock)** — a non-aggressive, ad-free Pro tier mock that "charges" in crypto only
   (BTC/ETH/USDT address + transaction-hash verification stub, stored locally). Free tier
   is fully usable; Pro removes batch limits. This is intentionally a mock: wire it to a
@@ -41,6 +43,7 @@ Output: `app/build/outputs/apk/debug/app-debug.apk` or
 
 ## Notes
 
-- Encrypted (password-protected) PDFs are detected and reported; support is planned.
-- All file writes go to `Download/PDF Kit` (PDFs) and `Pictures/PDF Kit` (images).
+- Encrypted (password-protected) PDFs can be opened for reading: enter the password once
+  and the viewer works with the decrypted copy for the session.
+- All file writes go to `Download/PDF Kit` (PDFs and text) and `Pictures/PDF Kit` (images).
 - Icons are inline Material-style vector drawables; no emoji, no gradients, no glow.

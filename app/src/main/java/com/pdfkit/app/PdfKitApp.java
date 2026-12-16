@@ -25,6 +25,10 @@ public class PdfKitApp extends Application {
         super.onCreate();
         instance = this;
         io = Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors() - 1));
+        try {
+            com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(getApplicationContext());
+        } catch (Throwable ignored) {
+        }
         Prefs.applyTheme(this);
     }
 }
