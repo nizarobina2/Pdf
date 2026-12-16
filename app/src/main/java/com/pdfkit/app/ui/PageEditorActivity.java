@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -15,7 +16,6 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.button.MaterialButton;
 import com.pdfkit.app.PdfKitApp;
 import com.pdfkit.app.R;
 import com.pdfkit.app.data.PdfLibrary;
@@ -33,14 +33,14 @@ public class PageEditorActivity extends BaseActivity {
     private final List<Integer> rotations = new ArrayList<>();
     private final List<Boolean> deleted = new ArrayList<>();
     private PageThumbAdapter adapter;
-    private MaterialButton saveBtn;
+    private Button saveBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_page_editor);
 
-        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        android.view.View toolbar = findViewById(R.id.toolbar);
         setupToolbar(toolbar);
         ((TextView) findViewById(R.id.title)).setText(R.string.edit_pages);
 

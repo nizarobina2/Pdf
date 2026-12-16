@@ -3,8 +3,8 @@ package com.pdfkit.app.util;
 import android.content.Context;
 import android.widget.Toast;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.pdfkit.app.R;
+import com.pdfkit.app.ui.KitDialog;
 
 public class Ui {
 
@@ -19,7 +19,7 @@ public class Ui {
     }
 
     public static void confirm(Context c, String title, String msg, Runnable onYes) {
-        new MaterialAlertDialogBuilder(c)
+        new KitDialog.Builder(c)
                 .setTitle(title)
                 .setMessage(msg)
                 .setNegativeButton(R.string.cancel, null)

@@ -28,7 +28,6 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.pdfkit.app.PdfKitApp;
 import com.pdfkit.app.R;
 import com.pdfkit.app.data.PdfLibrary;
@@ -79,6 +78,7 @@ public class ViewerActivity extends BaseActivity {
     private final Map<Integer, List<Annot>> annotations = new HashMap<>();
 
     private int renderW;
+    private int lastShownPage = -1;
     private final Runnable hidePill = this::hidePill;
 
     @Override
@@ -96,6 +96,10 @@ public class ViewerActivity extends BaseActivity {
         topBar = findViewById(R.id.top_bar);
         editBar = findViewById(R.id.edit_bar);
         colorDot = findViewById(R.id.color_dot);
+        android.graphics.drawable.GradientDrawable cd = new android.graphics.drawable.GradientDrawable();
+        cd.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        cd.setColor(COLOR_RED);
+        colorDot.setBackground(cd);
         ((TextView) findViewById(R.id.title)).setText(fileName);
 
         WindowInsetsControllerCompat insets = WindowCompat
@@ -109,6 +113,7 @@ public class ViewerActivity extends BaseActivity {
             finish();
             return;
         }
+        pageRenderer.setRenderWidth(renderW);
 
         adapter = new ViewerAdapter(pageRenderer, renderW);
         adapter.setAnnotations(annotations);
@@ -139,10 +144,13 @@ public class ViewerActivity extends BaseActivity {
             @Override
             public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
                 int first = lm.findFirstVisibleItemPosition();
-                showPill(getString(R.string.page_x_of_y, first + 1, pageCount));
-                Prefs.setLastViewerPage(ViewerActivity.this, uri.toString(), first);
-                thumbAdapter.highlight(first);
-                if (first + 1 < pageCount) pageRenderer.prefetch(first + 1, renderW);
+                if (first != lastShownPage) {
+                    lastShownPage = first;
+                    showPill(getString(R.string.page_x_of_y, first + 1, pageCount));
+                    Prefs.setLastViewerPage(ViewerActivity.this, uri.toString(), first);
+                    thumbAdapter.highlight(first);
+                    if (first + 1 < pageCount) pageRenderer.prefetch(first + 1, renderW);
+                }
             }
         });
 
@@ -245,7 +253,8 @@ public class ViewerActivity extends BaseActivity {
         for (int id : ids) {
             findViewById(id).setBackgroundColor(id == active ? 0x33D1453B : 0x00000000);
         }
-        colorDot.getBackground().setTint(drawColor);
+        ((android.graphics.drawable.GradientDrawable) colorDot.getBackground())
+                .setColor(drawColor);
         pushDrawState();
     }
 
@@ -261,16 +270,19 @@ public class ViewerActivity extends BaseActivity {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(40, 40);
             lp.setMargins(8, 0, 8, 0);
             dot.setLayoutParams(lp);
-            dot.setBackgroundResource(R.drawable.bg_pro_pill);
-            dot.getBackground().setTint(c);
+            android.graphics.drawable.GradientDrawable sw = new android.graphics.drawable.GradientDrawable();
+            sw.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            sw.setColor(c);
+            dot.setBackground(sw);
             dot.setOnClickListener(v -> {
                 drawColor = c;
-                colorDot.getBackground().setTint(c);
+                ((android.graphics.drawable.GradientDrawable) colorDot.getBackground())
+                        .setColor(c);
                 pushDrawState();
             });
             row.addView(dot);
         }
-        new MaterialAlertDialogBuilder(this)
+        new KitDialog.Builder(this)
                 .setTitle(R.string.tool_pen)
                 .setView(row)
                 .setPositiveButton(R.string.done, null)
@@ -304,7 +316,7 @@ public class ViewerActivity extends BaseActivity {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         final float[] chosen = {vals[1]};
         sizes.setOnCheckedChangeListener((g, id) -> chosen[0] = vals[id - 100]);
-        new MaterialAlertDialogBuilder(this)
+        new KitDialog.Builder(this)
                 .setTitle(R.string.add_text_note)
                 .setView(box)
                 .setNegativeButton(R.string.cancel, null)
@@ -454,7 +466,7 @@ public class ViewerActivity extends BaseActivity {
         holder.setPadding(pad, pad / 2, pad, 0);
         holder.addView(input, new android.widget.FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        new MaterialAlertDialogBuilder(this)
+        new KitDialog.Builder(this)
                 .setTitle(R.string.decrypt_title)
                 .setMessage(R.string.decrypt_msg)
                 .setView(holder)
@@ -533,7 +545,7 @@ public class ViewerActivity extends BaseActivity {
                 for (int i = 0; i < result.size(); i++) {
                     titles[i] = (result.get(i).pageIndex + 1) + "  ·  " + result.get(i).title;
                 }
-                new MaterialAlertDialogBuilder(this)
+                new KitDialog.Builder(this)
                         .setTitle(R.string.outline)
                         .setItems(titles, (d, w) -> jumpTo(result.get(w).pageIndex, true))
                         .setPositiveButton(R.string.done, null)
@@ -551,7 +563,7 @@ public class ViewerActivity extends BaseActivity {
         holder.setPadding(pad, pad / 2, pad, 0);
         holder.addView(input, new android.widget.FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        new MaterialAlertDialogBuilder(this)
+        new KitDialog.Builder(this)
                 .setTitle(R.string.search_doc)
                 .setView(holder)
                 .setNegativeButton(R.string.cancel, null)
@@ -582,7 +594,7 @@ public class ViewerActivity extends BaseActivity {
                 for (int i = 0; i < result.size(); i++) {
                     rows[i] = (result.get(i).pageIndex + 1) + "  ·  " + result.get(i).snippet;
                 }
-                new MaterialAlertDialogBuilder(this)
+                new KitDialog.Builder(this)
                         .setTitle(getString(R.string.search_doc) + " — " + query)
                         .setItems(rows, (d, w) -> jumpTo(result.get(w).pageIndex, true))
                         .setPositiveButton(R.string.done, null)
@@ -604,7 +616,7 @@ public class ViewerActivity extends BaseActivity {
                 getString(R.string.share),
                 getString(R.string.details)
         };
-        new MaterialAlertDialogBuilder(this)
+        new KitDialog.Builder(this)
                 .setItems(items, (d, which) -> {
                     if (which == 0) {
                         night = !night;
@@ -657,7 +669,7 @@ public class ViewerActivity extends BaseActivity {
                 if (!m[3].isEmpty()) sb.append('\n').append(getString(R.string.created_with, m[3]));
                 if (!m[4].isEmpty()) sb.append('\n').append(m[4]);
                 if (decryptedFile != null) sb.append('\n').append(getString(R.string.decrypt_title));
-                new MaterialAlertDialogBuilder(this)
+                new KitDialog.Builder(this)
                         .setTitle(fileName)
                         .setMessage(sb.toString())
                         .setPositiveButton(R.string.done, null)
@@ -764,7 +776,7 @@ public class ViewerActivity extends BaseActivity {
                     }
                     if (f != null) cache.put(page, f);
                     if (thumbs.getVisibility() == View.VISIBLE) {
-                        notifyDataSetChanged();
+                        notifyItemChanged(page);
                     }
                 });
             });
@@ -777,6 +789,7 @@ public class ViewerActivity extends BaseActivity {
         }
 
         void highlight(int page) {
+            if (page == current) return;
             int old = current;
             current = page;
             if (old >= 0 && old != page) notifyItemChanged(old);

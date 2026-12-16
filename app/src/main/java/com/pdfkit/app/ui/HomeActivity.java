@@ -23,7 +23,6 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.pdfkit.app.PdfKitApp;
 import com.pdfkit.app.R;
 import com.pdfkit.app.data.PdfItem;
@@ -237,9 +236,11 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
     }
 
     private void showCreateSheet() {
-        BottomSheetDialog sheet = new BottomSheetDialog(this);
         View v = getLayoutInflater().inflate(R.layout.sheet_create, null);
-        sheet.setContentView(v);
+        android.app.AlertDialog sheet = new KitDialog.Builder(this)
+                .bottom()
+                .setView(v)
+                .create();
         v.findViewById(R.id.create_images).setOnClickListener(x -> {
             sheet.dismiss();
             startActivity(new Intent(this, ImagesToPdfActivity.class));

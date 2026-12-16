@@ -3,12 +3,12 @@ package com.pdfkit.app.ui;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.RadioGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
-import com.google.android.material.button.MaterialButton;
 import com.pdfkit.app.PdfKitApp;
 import com.pdfkit.app.R;
 import com.pdfkit.app.data.PdfLibrary;
@@ -27,7 +27,7 @@ public class CompressActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_compress);
 
-        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        android.view.View toolbar = findViewById(R.id.toolbar);
         setupToolbar(toolbar);
         ((TextView) findViewById(R.id.title)).setText(R.string.compress_pdf);
 

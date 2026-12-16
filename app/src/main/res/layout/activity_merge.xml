@@ -7,11 +7,24 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <LinearLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/toolbar_height"
-        app:navigationIcon="@drawable/ic_arrow_back">
+        app:navigationIcon="@drawable/ic_arrow_back"    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp"
+>
+
+    <ImageButton
+        android:id="@+id/back"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/close"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="?attr/colorOnSurface" />
 
         <TextView
             android:id="@+id/title"
@@ -19,7 +32,7 @@
             android:layout_height="wrap_content"
             android:textAppearance="@style/Text.PdfKit.Title"
             android:textColor="?attr/colorOnSurface" />
-    </com.google.android.material.appbar.MaterialToolbar>
+    </LinearLayout>
 
     <TextView
         android:id="@+id/empty"
@@ -39,7 +52,7 @@
         android:clipToPadding="false"
         android:paddingHorizontal="20dp" />
 
-    <com.google.android.material.card.MaterialCardView
+    <FrameLayout
         android:id="@+id/pro_note"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -49,7 +62,8 @@
         android:visibility="gone"
         app:cardBackgroundColor="?attr/colorPrimaryContainer"
         app:cardCornerRadius="12dp"
-        app:cardElevation="0dp">
+        app:cardElevation="0dp"    android:background="@drawable/bg_card"
+>
 
         <TextView
             android:layout_width="match_parent"
@@ -58,19 +72,25 @@
             android:text="@string/pro_batch_limit"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnPrimaryContainer" />
-    </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
 
-    <com.google.android.material.button.MaterialButton
+    <Button
         android:id="@+id/add_pdfs"
-        style="@style/Widget.Material3.Button.TonalButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="12dp"
         android:text="@string/add_pdfs"
-        app:icon="@drawable/ic_add" />
+        app:icon="@drawable/ic_add"     android:background="@drawable/bg_btn_primary"
+    android:textColor="?attr/colorOnPrimary"
+    android:textAllCaps="false"
+    android:fontFamily="sans-serif-medium"
+    android:stateListAnimator="@null"
+    android:minWidth="0dp"
+    android:minHeight="0dp"
+/>
 
-    <com.google.android.material.button.MaterialButton
+    <Button
         android:id="@+id/merge_btn"
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -78,5 +98,12 @@
         android:layout_marginTop="12dp"
         android:layout_marginBottom="20dp"
         android:text="@string/merge"
-        app:cornerRadius="16dp" />
+        app:cornerRadius="16dp"     android:background="@drawable/bg_btn_primary"
+    android:textColor="?attr/colorOnPrimary"
+    android:textAllCaps="false"
+    android:fontFamily="sans-serif-medium"
+    android:stateListAnimator="@null"
+    android:minWidth="0dp"
+    android:minHeight="0dp"
+/>
 </LinearLayout>

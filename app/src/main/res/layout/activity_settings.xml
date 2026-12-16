@@ -4,22 +4,36 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <LinearLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/toolbar_height"
-        app:navigationIcon="@drawable/ic_arrow_back">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp">
+
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/close"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="?attr/colorOnSurface" />
 
         <TextView
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:textAppearance="@style/Text.PdfKit.Title"
             android:textColor="?attr/colorOnSurface" />
-    </com.google.android.material.appbar.MaterialToolbar>
+    </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
@@ -39,35 +53,30 @@
                 android:text="@string/theme"
                 android:textAppearance="@style/Text.PdfKit.Section" />
 
-            <com.google.android.material.chip.ChipGroup
+            <LinearLayout
                 android:id="@+id/theme_group"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                app:selectionRequired="true"
-                app:singleSelection="true">
+                android:orientation="horizontal">
 
-                <com.google.android.material.chip.Chip
+                <TextView
                     android:id="@+id/theme_system"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    style="@style/Pill.PdfKit"
                     android:text="@string/theme_system" />
 
-                <com.google.android.material.chip.Chip
+                <TextView
                     android:id="@+id/theme_light"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    style="@style/Pill.PdfKit"
+                    android:layout_marginStart="8dp"
                     android:text="@string/theme_light" />
 
-                <com.google.android.material.chip.Chip
+                <TextView
                     android:id="@+id/theme_dark"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    style="@style/Pill.PdfKit"
+                    android:layout_marginStart="8dp"
                     android:text="@string/theme_dark" />
-            </com.google.android.material.chip.ChipGroup>
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/pro_row"
@@ -92,6 +101,18 @@
                     android:layout_marginStart="16dp"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:textColor="?attr/colorOnSurface" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/pro"
+                    android:src="@drawable/ic_arrow_forward"
+                    app:tint="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
 
             <TextView

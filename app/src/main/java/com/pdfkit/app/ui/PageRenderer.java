@@ -29,6 +29,7 @@ public class PageRenderer {
     private final Map<Integer, Callback> pending = new HashMap<>();
     private final Object lock = new Object();
     private volatile boolean closed;
+    private volatile int renderWidth;
 
     public PageRenderer(Context ctx, Uri uri) throws IOException, SecurityException {
         pfd = ctx.getContentResolver().openFileDescriptor(uri, "r");
@@ -155,9 +156,11 @@ public class PageRenderer {
         try {
             int srcW = page.getWidth();
             int srcH = page.getHeight();
-            int w = Math.min(2048, srcW * 2);
+            int w = renderWidth > 0
+                    ? Math.min(2048, Math.max(720, renderWidth))
+                    : Math.min(2048, srcW * 2);
             int h = Math.max(1, Math.round(srcH * (w / (float) srcW)));
-            Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
             bmp.eraseColor(0xFFFFFFFF);
             android.graphics.Matrix m = new android.graphics.Matrix();
             m.setScale(w / (float) srcW, h / (float) srcH);
@@ -166,6 +169,10 @@ public class PageRenderer {
         } finally {
             page.close();
         }
+    }
+
+    public void setRenderWidth(int px) {
+        this.renderWidth = px;
     }
 
     private void runOnMain(Runnable r) {

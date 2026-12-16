@@ -2,7 +2,8 @@
 
 A fast, private, offline-first PDF utility for Android 5.0+ (API 21). Pure Java/XML, no ads,
 no tracking, no account. Everything runs on-device using the platform PDF stack (`PdfRenderer` /
-`PdfDocument`), so the app is small, quick and smooth.
+`PdfDocument`) plus pdfbox for text extraction, so the app is small, quick and smooth.
+The UI is fully custom (own dialog/sheet/toolbar kit, own palette); no Material widgets.
 
 ## Features
 

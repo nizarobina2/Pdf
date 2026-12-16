@@ -34,6 +34,12 @@ public class PdfListAdapter extends RecyclerView.Adapter<PdfListAdapter.VH> {
 
     private final List<PdfItem> all = new ArrayList<>();
     private final List<PdfItem> shown = new ArrayList<>();
+    private final android.util.LruCache<String, android.graphics.Bitmap> thumbCache =
+            new android.util.LruCache<String, android.graphics.Bitmap>(48) {
+                protected int sizeOf(String k, android.graphics.Bitmap v) {
+                    return v.getByteCount() / 1024;
+                }
+            };
     private final Callbacks callbacks;
     private boolean selectionMode;
     private String query = "";
@@ -103,19 +109,28 @@ public class PdfListAdapter extends RecyclerView.Adapter<PdfListAdapter.VH> {
             item.selected = c;
             callbacks.onSelectionChanged(getSelected().size());
         });
-        h.thumb.setImageDrawable(null);
-        h.thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        h.thumb.setImageResource(R.drawable.ic_file_pdf);
-        h.thumb.setColorFilter(0x33000000);
-        PdfKitApp.io().execute(() -> {
-            BitmapThumb bmp = load(item);
-            h.thumb.post(() -> {
-                if (bmp.bitmap != null) {
-                    h.thumb.setImageBitmap(bmp.bitmap);
-                    h.thumb.setColorFilter(null);
-                }
+        android.graphics.Bitmap cached = thumbCache.get(item.uri.toString());
+        if (cached != null && !cached.isRecycled()) {
+            h.thumb.setImageBitmap(cached);
+            h.thumb.setColorFilter(null);
+        } else {
+            h.thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            h.thumb.setImageResource(R.drawable.ic_file_pdf);
+            h.thumb.setColorFilter(0x33000000);
+            PdfKitApp.io().execute(() -> {
+                BitmapThumb bmp = load(item);
+                h.thumb.post(() -> {
+                    if (bmp.bitmap != null) {
+                        thumbCache.put(item.uri.toString(), bmp.bitmap);
+                        if (h.thumb.getTag() == item.uri) {
+                            h.thumb.setImageBitmap(bmp.bitmap);
+                            h.thumb.setColorFilter(null);
+                        }
+                    }
+                });
             });
-        });
+            h.thumb.setTag(item.uri);
+        }
         h.itemView.setActivated(item.selected);
         h.itemView.setOnClickListener(v -> {
             if (selectionMode) {

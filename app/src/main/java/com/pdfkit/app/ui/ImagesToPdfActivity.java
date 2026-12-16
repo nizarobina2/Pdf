@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -23,7 +24,6 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.button.MaterialButton;
 import com.pdfkit.app.PdfKitApp;
 import com.pdfkit.app.R;
 import com.pdfkit.app.data.PdfLibrary;
@@ -49,7 +49,7 @@ public class ImagesToPdfActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_images_to_pdf);
 
-        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        android.view.View toolbar = findViewById(R.id.toolbar);
         setupToolbar(toolbar);
         ((TextView) findViewById(R.id.title)).setText(R.string.images_to_pdf);
 
@@ -89,7 +89,7 @@ public class ImagesToPdfActivity extends BaseActivity {
         findViewById(R.id.add_images).setOnClickListener(v ->
                 picker.launch(new String[]{"image/*"}));
 
-        MaterialButton save = findViewById(R.id.save);
+        Button save = findViewById(R.id.save);
         save.setOnClickListener(v -> {
             if (images.isEmpty()) {
                 Ui.toast(this, getString(R.string.no_files_added));

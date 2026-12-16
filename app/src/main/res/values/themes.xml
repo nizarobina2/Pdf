@@ -1,148 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.PdfKit" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.PdfKit" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_light</item>
         <item name="colorOnPrimary">@color/on_primary_light</item>
         <item name="colorPrimaryContainer">@color/primary_container_light</item>
         <item name="colorOnPrimaryContainer">@color/on_primary_container_light</item>
-        <item name="colorSecondary">@color/ink_light</item>
-        <item name="colorOnSecondary">@color/white</item>
         <item name="colorSurface">@color/surface_light</item>
         <item name="colorOnSurface">@color/ink_light</item>
         <item name="colorOnSurfaceVariant">@color/variant_light</item>
+        <item name="colorOutline">@color/outline_light</item>
         <item name="colorError">@color/error_light</item>
         <item name="android:colorBackground">@color/background_light</item>
-        <item name="colorOutline">@color/outline_light</item>
         <item name="android:statusBarColor">@color/background_light</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:navigationBarColor">@color/background_light</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
-        <item name="materialAlertDialogTheme">@style/Dialog.PdfKit</item>
-        <item name="bottomSheetDialogTheme">@style/BottomSheet.PdfKit</item>
         <item name="android:windowActivityTransitions">true</item>
-        <item name="sliderStyle">@style/Widget.PdfKit.Slider</item>
+        <item name="textAppearanceTitleLarge">@style/Text.PdfKit.Title</item>
+        <item name="textAppearanceTitleMedium">@style/Text.PdfKit.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/Text.PdfKit.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/Text.PdfKit.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/Text.PdfKit.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/Text.PdfKit.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/Text.PdfKit.LabelMedium</item>
     </style>
 
-    <style name="Theme.PdfKit.Viewer" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.PdfKit.Viewer" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_light</item>
         <item name="colorOnPrimary">@color/on_primary_light</item>
         <item name="colorSurface">@color/viewer_bg_light</item>
         <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnSurfaceVariant">@color/variant_light</item>
+        <item name="colorOutline">@color/outline_light</item>
         <item name="android:colorBackground">@color/viewer_bg_light</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/black</item>
-        <item name="sliderStyle">@style/Widget.PdfKit.Slider</item>
+        <item name="textAppearanceTitleMedium">@style/Text.PdfKit.TitleMedium</item>
     </style>
 
-    <style name="Widget.PdfKit.Slider" parent="Widget.Material3.Slider">
-        <item name="thumbColor">?attr/colorPrimary</item>
-        <item name="trackColorActive">?attr/colorPrimary</item>
-        <item name="trackColorInactive">#4DFFFFFF</item>
-        <item name="labelStyle">@style/Widget.PdfKit.Tooltip</item>
-    </style>
-
-    <style name="Widget.PdfKit.Tooltip" parent="Widget.Material3.Tooltip">
-        <item name="android:textColor">@color/white</item>
-    </style>
-
-    <style name="Dialog.PdfKit" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="shapeAppearanceOverlay">@style/Shape.PdfKit.Dialog</item>
-    </style>
-
-    <style name="Shape.PdfKit.Dialog" parent="">
-        <item name="cornerSize">24dp</item>
-    </style>
-
-    <style name="BottomSheet.PdfKit" parent="ThemeOverlay.Material3.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/Widget.PdfKit.BottomSheet</item>
-    </style>
-
-    <style name="Widget.PdfKit.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
-        <item name="shapeAppearanceOverlay">@style/Shape.PdfKit.Sheet</item>
-    </style>
-
-    <style name="Shape.PdfKit.Sheet" parent="">
-        <item name="cornerSize">28dp</item>
-    </style>
-
-    <style name="Text.PdfKit.Header" parent="TextAppearance.Material3.HeadlineMedium">
+    <style name="Text.PdfKit.Header" parent="">
         <item name="android:fontFamily">sans-serif-black</item>
-        <item name="android:textSize">30sp</item>
+        <item name="android:textSize">26sp</item>
         <item name="android:letterSpacing">-0.02</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="Text.PdfKit.Title" parent="TextAppearance.Material3.TitleLarge">
+    <style name="Text.PdfKit.Title" parent="">
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textSize">21sp</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="Text.PdfKit.Section" parent="TextAppearance.Material3.LabelLarge">
+    <style name="Text.PdfKit.TitleMedium" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.PdfKit.BodyLarge" parent="">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.PdfKit.BodyMedium" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Text.PdfKit.BodySmall" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Text.PdfKit.LabelLarge" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Text.PdfKit.LabelMedium" parent="">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Text.PdfKit.Section" parent="">
+        <item name="android:textSize">12sp</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
         <item name="android:letterSpacing">0.1</item>
         <item name="android:textAllCaps">true</item>
-    </style>
-
-    <style name="Widget.PdfKit.ToolCard" parent="Widget.Material3.CardView.Filled">
-        <item name="cardCornerRadius">18dp</item>
-        <item name="cardElevation">0dp</item>
-        <item name="cardBackgroundColor">?attr/colorSurface</item>
-        <item name="rippleColor">#22D1453B</item>
-        <item name="strokeColor">?attr/colorOutline</item>
-        <item name="strokeWidth">1dp</item>
-    </style>
-
-    <style name="ToolTileIconBox">
-        <item name="android:layout_width">40dp</item>
-        <item name="android:layout_height">40dp</item>
-        <item name="android:background">@drawable/bg_icon_tile</item>
-        <item name="android:gravity">center</item>
-    </style>
-
-    <style name="ToolTileIcon">
-        <item name="android:layout_width">22dp</item>
-        <item name="android:layout_height">22dp</item>
-        <item name="tint">?attr/colorPrimary</item>
-    </style>
-
-    <style name="ToolLabel">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">8dp</item>
-        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
-        <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="android:maxLines">1</item>
-    </style>
-
-    <style name="ToolCell">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:orientation">vertical</item>
-        <item name="android:gravity">center</item>
-        <item name="android:paddingVertical">16dp</item>
-        <item name="android:paddingHorizontal">4dp</item>
-    </style>
-
-    <style name="Widget.PdfKit.ProPill" parent="Widget.Material3.Button.TonalButton">
-        <item name="android:minWidth">0dp</item>
-        <item name="android:height">36dp</item>
-        <item name="android:paddingHorizontal">14dp</item>
-        <item name="iconTint">?attr/colorPrimary</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:letterSpacing">0.06</item>
-        <item name="android:textStyle">bold</item>
-        <item name="cornerRadius">18dp</item>
-        <item name="backgroundTint">?attr/colorPrimaryContainer</item>
-        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
-    </style>
-
-    <style name="Widget.PdfKit.SearchPill" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardCornerRadius">28dp</item>
-        <item name="cardElevation">0dp</item>
-        <item name="cardBackgroundColor">?attr/colorSurface</item>
-        <item name="strokeColor">?attr/colorOutline</item>
-        <item name="strokeWidth">1dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="Chip.PdfKit" parent="">
@@ -178,5 +126,29 @@
         <item name="android:layout_height">42dp</item>
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
         <item name="android:scaleType">center</item>
+    </style>
+
+    <style name="Pill.PdfKit" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Anim.PdfKit.Dialog" parent="">
+        <item name="android:windowEnterAnimation">@anim/kit_fade_in</item>
+        <item name="android:windowExitAnimation">@anim/kit_fade_out</item>
+    </style>
+
+    <style name="Anim.PdfKit.Sheet" parent="">
+        <item name="android:windowEnterAnimation">@anim/kit_slide_up</item>
+        <item name="android:windowExitAnimation">@anim/kit_slide_down</item>
     </style>
 </resources>

@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
-import com.google.android.material.chip.ChipGroup;
 import com.pdfkit.app.BuildConfig;
 import com.pdfkit.app.R;
 import com.pdfkit.app.util.Prefs;
@@ -16,26 +15,29 @@ public class SettingsActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
-        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        View toolbar = findViewById(R.id.toolbar);
         setupToolbar(toolbar);
         ((TextView) findViewById(R.id.title)).setText(R.string.settings);
 
-        ChipGroup themeGroup = findViewById(R.id.theme_group);
+        TextView[] pills = {
+                findViewById(R.id.theme_system),
+                findViewById(R.id.theme_light),
+                findViewById(R.id.theme_dark)
+        };
         int mode = Prefs.getThemeMode(this);
-        if (mode == Prefs.THEME_LIGHT) {
-            themeGroup.check(R.id.theme_light);
-        } else if (mode == Prefs.THEME_DARK) {
-            themeGroup.check(R.id.theme_dark);
-        } else {
-            themeGroup.check(R.id.theme_system);
+        int checked = mode == Prefs.THEME_LIGHT ? 1 : mode == Prefs.THEME_DARK ? 2 : 0;
+        stylePills(pills, checked);
+        for (int i = 0; i < pills.length; i++) {
+            final int idx = i;
+            pills[i].setOnClickListener(v -> {
+                stylePills(pills, idx);
+                int m = idx == 1 ? Prefs.THEME_LIGHT : idx == 2 ? Prefs.THEME_DARK : Prefs.THEME_SYSTEM;
+                if (m != Prefs.getThemeMode(this)) {
+                    Prefs.setThemeMode(this, m);
+                    recreate();
+                }
+            });
         }
-        themeGroup.setOnCheckedChangeListener((g, id) -> {
-            int m = Prefs.THEME_SYSTEM;
-            if (id == R.id.theme_light) m = Prefs.THEME_LIGHT;
-            else if (id == R.id.theme_dark) m = Prefs.THEME_DARK;
-            Prefs.setThemeMode(this, m);
-            recreate();
-        });
 
         View proRow = findViewById(R.id.pro_row);
         TextView proState = findViewById(R.id.pro_state);
@@ -48,5 +50,15 @@ public class SettingsActivity extends BaseActivity {
 
         ((TextView) findViewById(R.id.version)).setText(
                 getString(R.string.version) + "  " + BuildConfig.VERSION_NAME);
+    }
+
+    private void stylePills(TextView[] pills, int checked) {
+        for (int i = 0; i < pills.length; i++) {
+            boolean active = i == checked;
+            pills[i].setBackgroundResource(active
+                    ? R.drawable.bg_btn_primary : R.drawable.bg_chip);
+            pills[i].setTextColor(androidx.core.content.ContextCompat.getColor(this,
+                    active ? R.color.on_primary_light : R.color.ink_light));
+        }
     }
 }

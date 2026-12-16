@@ -3,24 +3,20 @@ package com.pdfkit.app.ui;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ImageButton;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 
-import com.google.android.material.appbar.MaterialToolbar;
 import com.pdfkit.app.R;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
-    private androidx.appcompat.app.AlertDialog progress;
+    private android.app.AlertDialog progress;
 
-    protected void setupToolbar(MaterialToolbar toolbar) {
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowTitleEnabled(false);
-        }
-        toolbar.setNavigationOnClickListener(v -> finish());
+    protected void setupToolbar(View toolbar) {
+        if (toolbar == null) return;
+        ImageButton back = toolbar.findViewById(R.id.back);
+        if (back != null) back.setOnClickListener(v -> finish());
     }
 
     protected void showProgress(String msg) {
@@ -37,7 +33,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         tv.setPadding(pad / 2, 0, 0, 0);
         tv.setTextColor(getResources().getColor(R.color.on_surface_light));
         box.addView(tv);
-        progress = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+        progress = new KitDialog.Builder(this)
                 .setView(box)
                 .setCancelable(false)
                 .create();

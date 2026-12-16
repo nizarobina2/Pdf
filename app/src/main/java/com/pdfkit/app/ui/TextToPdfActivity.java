@@ -9,9 +9,9 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.EditText;
 import android.widget.SeekBar;
+import android.widget.Button;
 import android.widget.TextView;
 
-import com.google.android.material.button.MaterialButton;
 import com.pdfkit.app.PdfKitApp;
 import com.pdfkit.app.R;
 import com.pdfkit.app.data.PdfLibrary;
@@ -34,7 +34,7 @@ public class TextToPdfActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_text_to_pdf);
 
-        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        android.view.View toolbar = findViewById(R.id.toolbar);
         setupToolbar(toolbar);
         ((TextView) findViewById(R.id.title)).setText(R.string.text_to_pdf);
 
@@ -56,7 +56,7 @@ public class TextToPdfActivity extends BaseActivity {
             }
         });
 
-        MaterialButton save = findViewById(R.id.save);
+        Button save = findViewById(R.id.save);
         save.setOnClickListener(v -> {
             if (input.getText().toString().trim().isEmpty()) {
                 Ui.toast(this, getString(R.string.text_hint));

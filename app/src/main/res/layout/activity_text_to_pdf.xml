@@ -7,11 +7,24 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <LinearLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/toolbar_height"
-        app:navigationIcon="@drawable/ic_arrow_back">
+        app:navigationIcon="@drawable/ic_arrow_back"    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp"
+>
+
+    <ImageButton
+        android:id="@+id/back"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/close"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="?attr/colorOnSurface" />
 
         <TextView
             android:id="@+id/title"
@@ -19,7 +32,7 @@
             android:layout_height="wrap_content"
             android:textAppearance="@style/Text.PdfKit.Title"
             android:textColor="?attr/colorOnSurface" />
-    </com.google.android.material.appbar.MaterialToolbar>
+    </LinearLayout>
 
     <EditText
         android:id="@+id/input"
@@ -65,7 +78,7 @@
             android:textColor="?attr/colorOnSurface" />
     </LinearLayout>
 
-    <com.google.android.material.button.MaterialButton
+    <Button
         android:id="@+id/save"
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -73,5 +86,12 @@
         android:layout_marginTop="16dp"
         android:layout_marginBottom="20dp"
         android:text="@string/save"
-        app:cornerRadius="16dp" />
+        app:cornerRadius="16dp"     android:background="@drawable/bg_btn_primary"
+    android:textColor="?attr/colorOnPrimary"
+    android:textAllCaps="false"
+    android:fontFamily="sans-serif-medium"
+    android:stateListAnimator="@null"
+    android:minWidth="0dp"
+    android:minHeight="0dp"
+/>
 </LinearLayout>
