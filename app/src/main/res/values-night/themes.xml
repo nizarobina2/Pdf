@@ -12,6 +12,7 @@
         <item name="colorError">@color/error_dark</item>
         <item name="android:colorBackground">@color/background_dark</item>
         <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnim.PdfKit</item>
         <item name="android:statusBarColor">@color/background_dark</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:navigationBarColor">@color/background_dark</item>

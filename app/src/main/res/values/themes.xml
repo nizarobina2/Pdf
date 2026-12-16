@@ -12,6 +12,7 @@
         <item name="colorError">@color/error_light</item>
         <item name="android:colorBackground">@color/background_light</item>
         <item name="android:windowBackground">@color/background_light</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnim.PdfKit</item>
         <item name="android:statusBarColor">@color/background_light</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:navigationBarColor">@color/background_light</item>
@@ -146,6 +147,19 @@
     <style name="Anim.PdfKit.Dialog" parent="">
         <item name="android:windowEnterAnimation">@anim/kit_fade_in</item>
         <item name="android:windowExitAnimation">@anim/kit_fade_out</item>
+    </style>
+
+    <style name="WindowAnim.PdfKit" parent="android:Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/kit_fade_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/kit_fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/kit_fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/kit_fade_out</item>
+        <item name="android:taskOpenEnterAnimation">@anim/kit_fade_in</item>
+        <item name="android:taskOpenExitAnimation">@anim/kit_fade_out</item>
+        <item name="android:taskCloseEnterAnimation">@anim/kit_fade_in</item>
+        <item name="android:taskCloseExitAnimation">@anim/kit_fade_out</item>
+        <item name="android:taskToFrontEnterAnimation">@anim/kit_fade_in</item>
+        <item name="android:taskToFrontExitAnimation">@anim/kit_fade_out</item>
     </style>
 
     <style name="Anim.PdfKit.Sheet" parent="">

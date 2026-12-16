@@ -125,6 +125,7 @@ public class ViewerActivity extends BaseActivity {
             @Override
             public void onStrokeDone(int page, int type, int color, float width,
                                      List<float[]> pts) {
+                if (type == Annot.TEXT) return;
                 addAnnot(new Annot(type, color, width, pts), page);
             }
 
@@ -136,6 +137,9 @@ public class ViewerActivity extends BaseActivity {
         LinearLayoutManager lm = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
         pages.setLayoutManager(lm);
         pages.setAdapter(adapter);
+        androidx.recyclerview.widget.SimpleItemAnimator anim =
+                (androidx.recyclerview.widget.SimpleItemAnimator) pages.getItemAnimator();
+        if (anim != null) anim.setSupportsChangeAnimations(false);
 
         thumbAdapter = new ThumbAdapter();
         thumbs.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
@@ -252,7 +256,8 @@ public class ViewerActivity extends BaseActivity {
                 : tool == Annot.HIGHLIGHT ? R.id.edit_highlight : R.id.edit_text;
         int[] ids = {R.id.edit_pen, R.id.edit_highlight, R.id.edit_text};
         for (int id : ids) {
-            findViewById(id).setBackgroundColor(id == active ? 0x33D1453B : 0x00000000);
+            findViewById(id).setBackgroundResource(id == active
+                    ? R.drawable.bg_tool_active : android.R.color.transparent);
         }
         ((android.graphics.drawable.GradientDrawable) colorDot.getBackground())
                 .setColor(drawColor);
@@ -268,8 +273,10 @@ public class ViewerActivity extends BaseActivity {
         row.setPadding(pad, pad / 2, pad, pad / 2);
         for (int c : colors) {
             View dot = new View(this);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(40, 40);
-            lp.setMargins(8, 0, 8, 0);
+            int ds = (int) (getResources().getDisplayMetrics().density * 32);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ds, ds);
+            int m = (int) (getResources().getDisplayMetrics().density * 8);
+            lp.setMargins(m, 0, m, 0);
             dot.setLayoutParams(lp);
             android.graphics.drawable.GradientDrawable sw = new android.graphics.drawable.GradientDrawable();
             sw.setShape(android.graphics.drawable.GradientDrawable.OVAL);
@@ -338,7 +345,7 @@ public class ViewerActivity extends BaseActivity {
             annotations.put(page, list);
         }
         list.add(a);
-        adapter.notifyItemChanged(page);
+        adapter.notifyItemChanged(page, "annot");
     }
 
     private void undoAnnot() {
@@ -348,7 +355,7 @@ public class ViewerActivity extends BaseActivity {
         List<Annot> list = annotations.get(page);
         if (list != null && !list.isEmpty()) {
             list.remove(list.size() - 1);
-            adapter.notifyItemChanged(page);
+            adapter.notifyItemChanged(page, "annot");
         }
     }
 
@@ -417,6 +424,7 @@ public class ViewerActivity extends BaseActivity {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         for (Annot a : anns) {
             if (a.type == Annot.TEXT) {
+                if (a.text == null || a.text.isEmpty()) continue;
                 paint.reset();
                 paint.setAntiAlias(true);
                 paint.setStyle(Paint.Style.FILL);
@@ -496,6 +504,7 @@ public class ViewerActivity extends BaseActivity {
                                         public void onStrokeDone(int page, int type,
                                                                  int color, float width,
                                                                  List<float[]> pts) {
+                                            if (type == Annot.TEXT) return;
                                             addAnnot(new Annot(type, color, width, pts), page);
                                         }
 

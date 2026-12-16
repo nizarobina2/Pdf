@@ -10,19 +10,19 @@
     <color name="on_primary_container_dark">#FFDAD2</color>
 
     <color name="surface_light">#FFFFFF</color>
-    <color name="surface_dark">#17171B</color>
+    <color name="surface_dark">#1E1E25</color>
     <color name="surface_dim_light">#EDEBE8</color>
-    <color name="surface_dim_dark">#1F1F24</color>
-    <color name="background_light">#F6F5F3</color>
-    <color name="background_dark">#101013</color>
+    <color name="surface_dim_dark">#26262E</color>
+    <color name="background_light">#F1EFEA</color>
+    <color name="background_dark">#0C0C0F</color>
     <color name="ink_light">#191A1E</color>
     <color name="ink_dark">#ECEAE7</color>
-    <color name="variant_light">#6B6D76</color>
+    <color name="variant_light">#63656E</color>
     <color name="on_surface_light">#5C5E66</color>
     <color name="on_surface_dark">#B9B7BB</color>
-    <color name="variant_dark">#A3A1A5</color>
-    <color name="outline_light">#E4E2DE</color>
-    <color name="outline_dark">#2E2E34</color>
+    <color name="variant_dark">#B4B2B7</color>
+    <color name="outline_light">#DAD6CE</color>
+    <color name="outline_dark">#3E3E48</color>
     <color name="error_light">#B3261E</color>
     <color name="error_dark">#FFB4AB</color>
     <color name="viewer_bg_light">#E9E7E3</color>
@@ -31,6 +31,6 @@
     <color name="launcher_blue">#0B57D0</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="thumb_bg">#F2F1EF</color>
-    <color name="thumb_bg_dark">#202024</color>
+    <color name="thumb_bg">#EFEDE8</color>
+    <color name="thumb_bg_dark">#26262E</color>
 </resources>

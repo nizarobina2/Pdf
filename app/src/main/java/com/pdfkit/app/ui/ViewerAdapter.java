@@ -116,6 +116,18 @@ public class ViewerAdapter extends RecyclerView.Adapter<ViewerAdapter.VH> {
     }
 
     @Override
+    public void onBindViewHolder(@NonNull VH h, int position,
+                                 @NonNull List<Object> payloads) {
+        if (payloads.isEmpty()) {
+            super.onBindViewHolder(h, position, payloads);
+            return;
+        }
+        h.page.setAnnotations(annotations != null ? annotations.get(position) : null);
+        h.page.setDrawMode(drawEnabled, drawTool, drawColor,
+                drawTool == Annot.HIGHLIGHT ? 0.045f : 0.005f);
+    }
+
+    @Override
     public int getItemCount() {
         return pageCount;
     }

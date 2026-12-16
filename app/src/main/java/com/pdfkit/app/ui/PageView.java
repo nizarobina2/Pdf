@@ -362,6 +362,7 @@ public class PageView extends FrameLayout {
         if (anns.isEmpty() || bitmapW <= 0) return;
         for (Annot a : anns) {
             if (a.type == Annot.TEXT) {
+                if (a.text == null || a.text.isEmpty()) continue;
                 float[] pt = {a.points.get(0)[0] * bitmapW, a.points.get(0)[1] * bitmapH};
                 matrix.mapPoints(pt);
                 Paint p = paintFor(Annot.TEXT, a.color, a.size);
@@ -412,8 +413,10 @@ public class PageView extends FrameLayout {
                 case MotionEvent.ACTION_CANCEL:
                     requestDisallowInterceptTouchEvent(false);
                     if (liveStroke != null) {
-                        if (liveType == Annot.TEXT && !moved) {
-                            drawCallback.onTapAt(page, liveStroke.get(0)[0], liveStroke.get(0)[1]);
+                        if (liveType == Annot.TEXT) {
+                            if (!moved) {
+                                drawCallback.onTapAt(page, liveStroke.get(0)[0], liveStroke.get(0)[1]);
+                            }
                         } else if (liveStroke.size() > 1) {
                             drawCallback.onStrokeDone(page, liveType, liveColor, liveWidth,
                                     new ArrayList<>(liveStroke));
