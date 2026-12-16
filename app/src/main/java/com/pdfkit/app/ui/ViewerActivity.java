@@ -114,6 +114,7 @@ public class ViewerActivity extends BaseActivity {
             return;
         }
         pageRenderer.setRenderWidth(renderW);
+        pageRenderer.warmAspects();
 
         adapter = new ViewerAdapter(pageRenderer, renderW);
         adapter.setAnnotations(annotations);
@@ -483,6 +484,7 @@ public class ViewerActivity extends BaseActivity {
                                     pageRenderer = new PageRenderer(this,
                                             Uri.fromFile(decryptedFile));
                                     pageRenderer.setRenderWidth(renderW);
+                                    pageRenderer.warmAspects();
                                     pageCount = pageRenderer.getPageCount();
                                     adapter = new ViewerAdapter(pageRenderer, renderW);
                                     adapter.setAnnotations(annotations);

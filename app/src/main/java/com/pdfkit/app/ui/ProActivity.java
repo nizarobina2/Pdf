@@ -74,8 +74,9 @@ public class ProActivity extends BaseActivity {
             boolean active = i == idx;
             pills[i].setBackgroundResource(active
                     ? R.drawable.bg_btn_primary : R.drawable.bg_chip);
-            pills[i].setTextColor(androidx.core.content.ContextCompat.getColor(this,
-                    active ? R.color.on_primary_light : R.color.ink_light));
+            pills[i].setTextColor(com.pdfkit.app.util.Ui.themeColor(this,
+                    active ? com.google.android.material.R.attr.colorOnPrimary
+                           : com.google.android.material.R.attr.colorOnSurface));
         }
         if (idx == 1) {
             address.setText(ETH_ADDRESS);

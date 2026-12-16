@@ -25,6 +25,7 @@ public class PageRenderer {
     private final ParcelFileDescriptor pfd;
     private final PdfRenderer renderer;
     private final LruCache<Integer, Bitmap> cache;
+    private final float[] aspects;
     private final Queue<Integer> queue = new LinkedList<>();
     private final Map<Integer, Callback> pending = new HashMap<>();
     private final Object lock = new Object();
@@ -35,8 +36,9 @@ public class PageRenderer {
         pfd = ctx.getContentResolver().openFileDescriptor(uri, "r");
         if (pfd == null) throw new IOException("cannot open " + uri);
         renderer = new PdfRenderer(pfd);
-        long maxBytes = Math.max(24 * 1024 * 1024,
-                (long) (Runtime.getRuntime().maxMemory() * 0.25));
+        aspects = new float[renderer.getPageCount()];
+        long maxBytes = Math.max(32 * 1024 * 1024,
+                (long) (Runtime.getRuntime().maxMemory() * 0.3));
         cache = new LruCache<Integer, Bitmap>((int) (maxBytes / 1024)) {
             @Override
             protected int sizeOf(Integer key, Bitmap value) {
@@ -50,14 +52,17 @@ public class PageRenderer {
     }
 
     public float aspect(int page) {
+        if (page < 0 || page >= aspects.length) return 1.414f;
+        float cached = aspects[page];
+        if (cached > 0) return cached;
         synchronized (renderer) {
-            if (closed || page < 0 || page >= renderer.getPageCount()) return 1.414f;
+            if (aspects[page] > 0) return aspects[page];
             PdfRenderer.Page p = null;
             try {
                 p = renderer.openPage(page);
-                return p.getHeight() / (float) p.getWidth();
+                aspects[page] = p.getHeight() / (float) p.getWidth();
             } catch (Exception e) {
-                return 1.414f;
+                aspects[page] = 0;
             } finally {
                 if (p != null) {
                     try {
@@ -66,6 +71,7 @@ public class PageRenderer {
                     }
                 }
             }
+            return aspects[page] > 0 ? aspects[page] : 1.414f;
         }
     }
 
@@ -91,6 +97,7 @@ public class PageRenderer {
 
     public void request(int page, int widthPx, Callback cb) {
         synchronized (lock) {
+            if (closed) return;
             Bitmap hit = cache.get(page);
             if (hit != null && !hit.isRecycled()) {
                 cb.onBitmap(hit);
@@ -100,7 +107,7 @@ public class PageRenderer {
             queue.remove(page);
             queue.add(page);
         }
-        PdfKitApp.io().execute(this::drain);
+        PdfKitApp.render().execute(this::drain);
     }
 
     public void prefetch(int page, int widthPx) {
@@ -113,7 +120,7 @@ public class PageRenderer {
             });
             queue.add(page);
         }
-        PdfKitApp.io().execute(this::drain);
+        PdfKitApp.render().execute(this::drain);
     }
 
     private void drain() {
@@ -128,8 +135,9 @@ public class PageRenderer {
                 cb = pending.remove(page);
                 if (cb == null) continue;
             }
+            Bitmap bmp = null;
             try {
-                Bitmap bmp = renderPage(page);
+                bmp = renderPage(page);
                 if (bmp != null) {
                     synchronized (lock) {
                         if (closed) {
@@ -139,40 +147,48 @@ public class PageRenderer {
                         cache.put(page, bmp);
                     }
                 }
-                Bitmap finalBmp = bmp;
-                runOnMain(() -> cb.onBitmap(finalBmp));
             } catch (Exception e) {
-                runOnMain(() -> cb.onBitmap(null));
+                bmp = null;
             }
+            Bitmap finalBmp = bmp;
+            runOnMain(() -> cb.onBitmap(finalBmp));
         }
     }
 
     private Bitmap renderPage(int index) throws Exception {
-        if (closed) return null;
-        PdfRenderer.Page page;
         synchronized (renderer) {
-            page = renderer.openPage(index);
-        }
-        try {
-            int srcW = page.getWidth();
-            int srcH = page.getHeight();
-            int w = renderWidth > 0
-                    ? Math.min(2048, Math.max(720, renderWidth))
-                    : Math.min(2048, srcW * 2);
-            int h = Math.max(1, Math.round(srcH * (w / (float) srcW)));
-            Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
-            bmp.eraseColor(0xFFFFFFFF);
-            android.graphics.Matrix m = new android.graphics.Matrix();
-            m.setScale(w / (float) srcW, h / (float) srcH);
-            page.render(bmp, null, m, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-            return bmp;
-        } finally {
-            page.close();
+            if (closed) return null;
+            PdfRenderer.Page page = renderer.openPage(index);
+            try {
+                int srcW = page.getWidth();
+                int srcH = page.getHeight();
+                int w = renderWidth > 0
+                        ? Math.min(2048, Math.max(720, renderWidth))
+                        : Math.min(2048, Math.max(720, srcW * 2));
+                int h = Math.max(1, Math.round(srcH * (w / (float) srcW)));
+                Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+                bmp.eraseColor(0xFFFFFFFF);
+                android.graphics.Matrix m = new android.graphics.Matrix();
+                m.setScale(w / (float) srcW, h / (float) srcH);
+                page.render(bmp, null, m, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                return bmp;
+            } finally {
+                page.close();
+            }
         }
     }
 
     public void setRenderWidth(int px) {
         this.renderWidth = px;
+    }
+
+    public void warmAspects() {
+        PdfKitApp.render().execute(() -> {
+            for (int i = 0; i < aspects.length; i++) {
+                if (closed) return;
+                aspect(i);
+            }
+        });
     }
 
     private void runOnMain(Runnable r) {

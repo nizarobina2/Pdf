@@ -10,10 +10,15 @@ import java.util.concurrent.Executors;
 public class PdfKitApp extends Application {
 
     private static ExecutorService io;
+    private static ExecutorService render;
     private static PdfKitApp instance;
 
     public static ExecutorService io() {
         return io;
+    }
+
+    public static ExecutorService render() {
+        return render;
     }
 
     public static PdfKitApp get() {
@@ -25,6 +30,7 @@ public class PdfKitApp extends Application {
         super.onCreate();
         instance = this;
         io = Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors() - 1));
+        render = Executors.newFixedThreadPool(2);
         try {
             com.tom_roush.pdfbox.android.PDFBoxResourceLoader.init(getApplicationContext());
         } catch (Throwable ignored) {

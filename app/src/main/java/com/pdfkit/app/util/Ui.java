@@ -18,6 +18,21 @@ public class Ui {
         Toast.makeText(c, msg, Toast.LENGTH_SHORT).show();
     }
 
+    public static int themeColor(Context c, int attr) {
+        android.util.TypedValue tv = new android.util.TypedValue();
+        if (c.getTheme().resolveAttribute(attr, tv, true)) {
+            if (tv.type >= android.util.TypedValue.TYPE_FIRST_COLOR_INT
+                    && tv.type <= android.util.TypedValue.TYPE_LAST_COLOR_INT) {
+                return tv.data;
+            }
+            try {
+                return c.getColor(tv.resourceId);
+            } catch (Exception ignored) {
+            }
+        }
+        return 0xFF000000;
+    }
+
     public static void confirm(Context c, String title, String msg, Runnable onYes) {
         new KitDialog.Builder(c)
                 .setTitle(title)

@@ -31,7 +31,8 @@ public abstract class BaseActivity extends AppCompatActivity {
         android.widget.TextView tv = new android.widget.TextView(this);
         tv.setText(msg);
         tv.setPadding(pad / 2, 0, 0, 0);
-        tv.setTextColor(getResources().getColor(R.color.on_surface_light));
+        tv.setTextColor(com.pdfkit.app.util.Ui.themeColor(this,
+                com.google.android.material.R.attr.colorOnSurface));
         box.addView(tv);
         progress = new KitDialog.Builder(this)
                 .setView(box)

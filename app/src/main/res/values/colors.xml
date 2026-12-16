@@ -25,9 +25,10 @@
     <color name="outline_dark">#2E2E34</color>
     <color name="error_light">#B3261E</color>
     <color name="error_dark">#FFB4AB</color>
-    <color name="viewer_bg_light">#2A2B2F</color>
+    <color name="viewer_bg_light">#E9E7E3</color>
     <color name="viewer_bg_dark">#101013</color>
     <color name="chrome_dark">#F01B1B1F</color>
+    <color name="launcher_blue">#0B57D0</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="thumb_bg">#F2F1EF</color>
