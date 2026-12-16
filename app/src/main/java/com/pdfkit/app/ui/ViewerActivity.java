@@ -228,7 +228,7 @@ public class ViewerActivity extends BaseActivity {
 
     private void applyDrawState(PageView pv) {
         pv.setDrawMode(editMode, editTool, drawColor,
-                editTool == Annot.HIGHLIGHT ? 0.045f : 0.004f);
+                editTool == Annot.HIGHLIGHT ? 0.045f : 0.005f);
     }
 
     private void pushDrawState() {
@@ -482,6 +482,7 @@ public class ViewerActivity extends BaseActivity {
                                 try {
                                     pageRenderer = new PageRenderer(this,
                                             Uri.fromFile(decryptedFile));
+                                    pageRenderer.setRenderWidth(renderW);
                                     pageCount = pageRenderer.getPageCount();
                                     adapter = new ViewerAdapter(pageRenderer, renderW);
                                     adapter.setAnnotations(annotations);

@@ -83,7 +83,7 @@ public class ViewerAdapter extends RecyclerView.Adapter<ViewerAdapter.VH> {
         h.page.setNight(night);
         h.page.setAnnotations(annotations != null ? annotations.get(position) : null);
         h.page.setDrawMode(drawEnabled, drawTool, drawColor,
-                drawTool == Annot.HIGHLIGHT ? 0.045f : 0.004f);
+                drawTool == Annot.HIGHLIGHT ? 0.045f : 0.005f);
         if (tapSink != null) {
             h.page.setTapListener(() -> tapSink.onTap());
         }

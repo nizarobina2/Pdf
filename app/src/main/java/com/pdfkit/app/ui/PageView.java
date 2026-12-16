@@ -75,10 +75,10 @@ public class PageView extends FrameLayout {
     private DrawCallback drawCallback;
     private int liveType = Annot.PEN;
     private int liveColor = 0xFFD1453B;
-    private float liveWidth = 0.004f;
+    private float liveWidth = 0.005f;
     private List<float[]> liveStroke;
     private int drawColor = 0xFFD1453B;
-    private float penWidth = 0.004f;
+    private float penWidth = 0.005f;
     private float textSize = 0.04f;
     private float touchDownX, touchDownY;
     private boolean moved;
@@ -97,6 +97,16 @@ public class PageView extends FrameLayout {
         addView(overlay, new LayoutParams(
                 LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
         scroller = new OverScroller(context);
+
+        setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, android.graphics.Outline outline) {
+                int r = (int) (getResources().getDisplayMetrics().density * 6);
+                outline.setRoundRect(0, 0, getWidth(), getHeight(), r);
+                outline.setAlpha(1f);
+            }
+        });
+        setClipToOutline(true);
 
         scaleDetector = new ScaleGestureDetector(context, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override
@@ -192,7 +202,7 @@ public class PageView extends FrameLayout {
         this.drawMode = on;
         this.liveType = type;
         this.drawColor = color;
-        this.penWidth = type == Annot.HIGHLIGHT ? 0.045f : 0.004f;
+        this.penWidth = type == Annot.HIGHLIGHT ? 0.045f : 0.005f;
         this.liveWidth = this.penWidth;
         overlay.invalidate();
     }
@@ -224,7 +234,7 @@ public class PageView extends FrameLayout {
     @Override
     protected void onMeasure(int widthSpec, int heightSpec) {
         int w = MeasureSpec.getSize(widthSpec);
-        int h = Math.max(1, Math.round(w / aspect));
+        int h = Math.max(1, Math.round(w * aspect));
         super.onMeasure(
                 MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(h, MeasureSpec.EXACTLY));
