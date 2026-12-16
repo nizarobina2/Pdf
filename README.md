@@ -26,7 +26,7 @@ no tracking, no account. Everything runs on-device using the platform PDF stack 
 
 ## Building
 
-Requirements: Android Studio (or Gradle 8.7 + Android SDK 34), JDK 17.
+Requirements: Android Studio Hedgehog or newer (or Gradle 8.2 + AGP 8.2), JDK 17, Android SDK Platform 33. No SDK 34 needed.
 
 ```bash
 ./gradlew assembleDebug      # debug APK

@@ -22,4 +22,5 @@
     <color name="viewer_bg_dark">#14161A</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
+    <color name="thumb_bg">#F2F4F7</color>
 </resources>
