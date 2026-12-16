@@ -1,0 +1,46 @@
+# PDF Kit
+
+A fast, private, offline-first PDF utility for Android. Pure Java/XML, no ads, no tracking,
+no account. Everything runs on-device using the platform PDF stack (`PdfRenderer` /
+`PdfDocument`), so the app is small, quick and smooth.
+
+## Features
+
+- **Library** — browses every PDF on the device via MediaStore, with thumbnails, search,
+  multi-select (share, delete, batch merge) and a subtle all-files-access banner for full
+  coverage.
+- **Viewer** — vertical continuous reader built on `PdfRenderer`, with pinch/double-tap
+  zoom, fling panning, an LRU page cache + prefetching, visual rotation, night (inverted)
+  mode, jump-to-page, print and share. Reopens at your last page.
+- **Create** — images to PDF (reorderable, EXIF-aware, A4/Letter/fit-to-image, quality
+  control), text to PDF (paginated, adjustable font size), blank PDF.
+- **Edit** — merge (ordered, drag to rearrange), split (every page / custom ranges / fixed
+  batches), visual page editor (drag to reorder, tap to remove/restore, rotate pages),
+  compress (three levels), text watermark (opacity/size/angle/tiled with live preview),
+  export pages as JPEG images.
+- **Pro (mock)** — a non-aggressive, ad-free Pro tier mock that "charges" in crypto only
+  (BTC/ETH/USDT address + transaction-hash verification stub, stored locally). Free tier
+  is fully usable; Pro removes batch limits. This is intentionally a mock: wire it to a
+  real payment watcher before shipping.
+- **Settings** — light/dark/system theme, Pro status, about.
+
+## Building
+
+Requirements: Android Studio (or Gradle 8.7 + Android SDK 34), JDK 17.
+
+```bash
+./gradlew assembleDebug      # debug APK
+./gradlew assembleRelease    # release APK, signed with the debug key for convenience
+```
+
+The release build is signed with the debug keystore so the produced APK installs out of
+the box. For a store release, add your own signing config in `app/build.gradle`.
+
+Output: `app/build/outputs/apk/debug/app-debug.apk` or
+`app/build/outputs/apk/release/app-release.apk`.
+
+## Notes
+
+- Encrypted (password-protected) PDFs are detected and reported; support is planned.
+- All file writes go to `Download/PDF Kit` (PDFs) and `Pictures/PDF Kit` (images).
+- Icons are inline Material-style vector drawables; no emoji, no gradients, no glow.
