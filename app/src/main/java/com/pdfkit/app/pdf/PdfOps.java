@@ -58,6 +58,12 @@ public final class PdfOps {
         return out;
     }
 
+    public static int renderMode() {
+        return android.os.Build.VERSION.SDK_INT >= 22
+                ? PdfRenderer.Page.RENDER_MODE_FOR_PRINT
+                : PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY;
+    }
+
     public static void transform(Context ctx, Request req, OutputStream out) throws Exception {
         if (req.pages.isEmpty()) throw new IllegalArgumentException("no pages");
 
@@ -88,7 +94,7 @@ public final class PdfOps {
                 src.eraseColor(0xFFFFFFFF);
                 Matrix fit = new Matrix();
                 fit.setScale(scale, scale);
-                page.render(src, null, fit, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
+                page.render(src, null, fit, renderMode());
                 page.close();
 
                 if (req.jpegQuality > 0) {

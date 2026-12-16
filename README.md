@@ -1,7 +1,7 @@
 # PDF Kit
 
-A fast, private, offline-first PDF utility for Android. Pure Java/XML, no ads, no tracking,
-no account. Everything runs on-device using the platform PDF stack (`PdfRenderer` /
+A fast, private, offline-first PDF utility for Android 5.0+ (API 21). Pure Java/XML, no ads,
+no tracking, no account. Everything runs on-device using the platform PDF stack (`PdfRenderer` /
 `PdfDocument`), so the app is small, quick and smooth.
 
 ## Features

@@ -140,7 +140,8 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
                 adapter.submit(items);
                 findViewById(R.id.empty_state).setVisibility(
                         items.isEmpty() ? View.VISIBLE : View.GONE);
-                boolean access = android.os.Environment.isExternalStorageManager();
+                boolean access = android.os.Build.VERSION.SDK_INT < 30
+                        || android.os.Environment.isExternalStorageManager();
                 banner.setVisibility(!access && !Prefs.accessBannerDismissed(this)
                         ? View.VISIBLE : View.GONE);
             });
@@ -148,6 +149,10 @@ public class HomeActivity extends BaseActivity implements PdfListAdapter.Callbac
     }
 
     private void requestAllFiles() {
+        if (android.os.Build.VERSION.SDK_INT < 30) {
+            Ui.toast(this, getString(R.string.grant_access_title));
+            return;
+        }
         try {
             Intent i = new Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
                     Uri.parse("package:" + getPackageName()));
